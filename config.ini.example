@@ -1,0 +1,79 @@
+# NoteBookLM Video Factory Configuration Example
+# 短视频工厂配置示例
+# Copy this file to config.ini and modify as needed
+# 复制此文件为 config.ini 并根据需要修改
+
+[基础设置]
+# 项目根目录 (使用绝对路径)
+项目目录 = /path/to/Auto-GenVideo
+# VideoTopic 目录（存放原始资料的子文件夹，每个子文件夹对应一个笔记本）
+资料目录 = /path/to/Auto-GenVideo/VideoTopic
+# 下载输出目录
+输出目录 = /path/to/Auto-GenVideo/Downloads
+# 日志目录
+日志目录 = /path/to/Auto-GenVideo/logs
+# 提示词模板文件
+提示词模板 = /path/to/Auto-GenVideo/提示词模板.ini
+
+[NotebookLM]
+# NotebookLM 认证存储路径
+认证存储路径 = /path/to/Auto-GenVideo/.auth/storage_state.json
+# 请求超时（秒）
+请求超时 = 120
+# 重试次数
+重试次数 = 3
+# 重试间隔（秒）
+重试间隔 = 5
+
+[笔记本配置]
+# 对话目标/风格/角色设置 (用于 AI 主题分析)
+对话角色设置 = 顶级的知识管理专家，专注于从资料中提取核心思维模型和专家观点
+# 回答长度: 标准/较长/简短
+回答长度 = 较长
+
+[文件处理]
+# 支持的文件扩展名
+支持扩展名 = .pdf,.md,.docx,.txt,.csv
+# 文件监控间隔（分钟）
+监控间隔 = 10
+# 最大文件大小（MB）
+最大文件大小 = 50
+
+[视频生成]
+# 每个笔记本最大生成视频数 (1-50)
+每笔记本最大视频数 = 10
+# 视频生成超时（秒）- 1小时支持长时间生成
+生成超时 = 3600
+# 视频状态检查间隔（秒）
+检查间隔 = 30
+# 默认语言（zh=中文简体, en=英文）
+默认语言 = zh
+# 默认视频格式（EXPLAINER=说明视频, BRIEF=简短视频）
+默认格式 = EXPLAINER
+# 视频生成间隔（秒）- 避免API限制
+生成间隔 = 10
+
+[主题分析]
+# 专家思维模型提取 (用于 AI 主题分析)
+# 这些模型将用于从资料中提取专家思维框架
+专家思维模型 = 第一性原理,逆向思维,系统思考,MECE原则,金字塔原理,二八法则,临界点思维,复利思维
+# 分歧分析方法 (分析专家间的不同观点)
+分歧分析方法 = 最强论据,根源分析,假设对比
+# 关键词过滤 (只选择包含这些关键词的主题)
+关键词过滤 = EPC,总承包,工程,合同,管理
+
+[通知设置]
+# 企业微信 Webhook URL (可选，留空则不发送)
+企业微信Webhook =
+# QQ 邮箱设置（可选）
+邮箱服务器 = smtp.qq.com
+邮箱端口 = 465
+发件邮箱 = your_email@qq.com
+邮箱授权码 = your_email_auth_code
+收件邮箱 = recipient@example.com
+
+[网络检测]
+# 网络检测超时（秒）
+网络检测超时 = 10
+# US 网络检测 URL (用于验证 NotebookLM 访问)
+美国网络检测URL = https://notebooklm.google.com/
