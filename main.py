@@ -22,31 +22,37 @@ project_root = Path(__file__).parent
 sys.path.insert(0, str(project_root))
 
 
-def run_script_mode(resume: bool = True):
+def run_script_mode(resume: bool = True, skip_network_check: bool = False, download_only: bool = False):
     """脚本模式运行
 
     Args:
         resume: 是否从断点恢复
+        skip_network_check: 是否跳过网络检测
+        download_only: 仅下载已生成的视频
     """
     print("=" * 60)
     print("NoteBookLM Video Factory / NoteBookLM 短视频工厂")
-    print("版本: v3.0.0 - AI-Powered Batch Video Generation")
+    print("版本: v3.2.0 - Knowledge Report & Custom Visual Styles")
     print("模式: 脚本模式")
-    if resume:
+    if download_only:
+        print("运行: 仅下载模式")
+    elif resume:
         print("断点续传: 启用 (使用 --no-resume 从头开始)")
     else:
         print("断点续传: 禁用")
+    if skip_network_check:
+        print("网络检测: 跳过 (使用代理模式)")
     print("=" * 60)
     print()
 
     from src.video_orchestrator import AutoGenVideo
 
-    orchestrator = AutoGenVideo()
+    orchestrator = AutoGenVideo(skip_network_check=skip_network_check)
 
     # 创建事件循环并运行
     loop = asyncio.get_event_loop()
     try:
-        success = loop.run_until_complete(orchestrator.run(resume=resume))
+        success = loop.run_until_complete(orchestrator.run(resume=resume, download_only=download_only))
         if success:
             print("\n[OK] 视频生成流程完成！ / Video generation completed!")
         else:
@@ -80,6 +86,18 @@ For more information: https://github.com/your-username/notebooklm-video-factory
     )
 
     parser.add_argument(
+        '--skip-network-check',
+        action='store_true',
+        help='跳过网络检测 (使用代理时) / Skip network check (when using proxy)'
+    )
+
+    parser.add_argument(
+        '--download-only',
+        action='store_true',
+        help='仅下载已生成的视频 / Only download already generated videos'
+    )
+
+    parser.add_argument(
         '--version', '-v',
         action='version',
         version='NoteBookLM Video Factory v3.0.0'
@@ -87,7 +105,7 @@ For more information: https://github.com/your-username/notebooklm-video-factory
 
     args = parser.parse_args()
 
-    run_script_mode(resume=not args.no_resume)
+    run_script_mode(resume=not args.no_resume, skip_network_check=args.skip_network_check, download_only=args.download_only)
 
 
 if __name__ == "__main__":
