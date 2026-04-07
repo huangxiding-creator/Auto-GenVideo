@@ -982,22 +982,14 @@ class AutoGenVideo:
 ## 视觉风格要求
 {style_config.custom_style_description}
 
-## 微信视频号封面设计要求（极其重要）
-1. 视频开场前3秒必须是视觉冲击力极强的画面，适合用作短视频封面/缩略图
-2. 开场画面必须包含与主题高度相关的大号中文标题文字，文字清晰可读、排版专业
-3. 标题文字设计要求：
-   - 使用加粗大号字体，占据画面中心或上方1/3区域
-   - 配色与背景形成高对比度（如深色背景+亮色文字，或渐变背景+白色文字）
-   - 可使用文字阴影或光晕效果增强可读性
-4. 开场画面背景要求：
-   - 使用与主题匹配的专业级视觉元素（数据图表、工程场景、法律文书等）
-   - 颜色饱和度高，视觉层次丰富
-   - 避免纯色背景，使用渐变或叠加效果
-5. 开场画面中AI主持人的姿态：
-   - 面向镜头，表情自信专业
-   - 手势指向标题文字或关键视觉元素
-   - 穿着正式职业装束
-6. 整体风格参考财经类/法律类短视频封面：专业、高端、信息密度高
+## 短视频平台适配要求
+本视频将发布到微信视频号（9:16竖屏短视频平台），请确保：
+1. 视频采用竖屏9:16构图，所有文字、图表、人物均在竖屏画面内合理布局
+2. 开场画面（前2-3秒）必须有强烈的视觉冲击力——这将被用作视频封面/缩略图
+3. 开场画面中央或上方展示本视频的中文核心标题，字体大、清晰、高对比度
+4. AI主持人开场时正面朝向镜头，表情专业自信，身着正装
+5. 整体视觉风格对标高质量财经/法律类知识短视频——专业、高端、信息密度高
+6. 配色方案深色系为主（深蓝、深灰、金色点缀），突出专业感与可信度
 
 ## 内容要求
 1. 内容专业且有深度，展示核心概念和关键信息
@@ -1062,42 +1054,6 @@ class AutoGenVideo:
                     console.print(f"  [red]收集视频失败 {topic.notebook_name}: {e}[/red]")
                     self.logger.error(f"收集视频失败 {topic.notebook_name}: {e}")
 
-    def _extract_cover_image(self, video_path: Path, output_path: Path) -> bool:
-        """从视频首帧提取封面图（微信视频号 9:16 比例）
-
-        Args:
-            video_path: 视频文件路径
-            output_path: 封面图输出路径
-
-        Returns:
-            是否成功提取
-        """
-        try:
-            import subprocess
-            # 使用 ffmpeg 提取首帧，裁剪为 9:16 (1080x1920)
-            cmd = [
-                "ffmpeg", "-y",
-                "-i", str(video_path),
-                "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
-                "-frames:v", "1",
-                "-q:v", "2",
-                str(output_path),
-            ]
-            result = subprocess.run(
-                cmd,
-                capture_output=True,
-                text=True,
-                timeout=30,
-            )
-            if result.returncode == 0 and output_path.exists() and output_path.stat().st_size > 0:
-                return True
-            return False
-        except FileNotFoundError:
-            # ffmpeg 未安装，跳过封面提取
-            return False
-        except Exception:
-            return False
-
     async def _step8_download_videos(self):
         """Step 8: 下载短视频"""
         console.print(Panel("[bold blue]Step 8: 下载短视频[/bold blue]", expand=False))
@@ -1134,11 +1090,6 @@ class AutoGenVideo:
                             video_info["status"] = "completed"
                             video_info["download_path"] = str(output_path)
                             topic.videos_downloaded.append(video_info)
-                            # 补提取封面（如果尚未生成）
-                            cover_path = output_path.with_suffix(".jpg")
-                            if not cover_path.exists():
-                                if self._extract_cover_image(output_path, cover_path):
-                                    console.print(f"    [green][封面] 已提取: {cover_path.name}[/green]")
                             continue
 
                         # 直接尝试下载（视频可能已经生成完成）
@@ -1188,12 +1139,6 @@ class AutoGenVideo:
                             video_info["status"] = "completed"
                             video_info["download_path"] = str(output_path)
                             topic.videos_downloaded.append(video_info)
-                            # 提取封面图（微信视频号 9:16 比例）
-                            cover_path = output_path.with_suffix(".jpg")
-                            if self._extract_cover_image(output_path, cover_path):
-                                console.print(f"    [green][封面] 已提取: {cover_path.name}[/green]")
-                            else:
-                                console.print(f"    [dim]封面提取跳过（需安装 ffmpeg）[/dim]")
                         elif video_info.get("status") != "failed":
                             video_info["status"] = "failed"
                             video_info["error"] = "下载失败"
