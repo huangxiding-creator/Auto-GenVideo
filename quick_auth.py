@@ -231,7 +231,7 @@ def show_manual_auth_guide():
     print()
     print("方法1: 使用notebooklm-auth技能（推荐）")
     print("-" * 50)
-    print("  cd C:\\Users\\91216\\.claude\\skills\\notebooklm-auth")
+    print("  cd ~/.claude/skills/notebooklm-auth")
     print("  python scripts/auth_login.py")
     print()
     print("方法2: 使用项目内置认证")

@@ -329,7 +329,7 @@ async def create_auth_manager(
     """
     if primary_path is None:
         # 默认使用项目配置的路径
-        primary_path = Path("e:/Auto-WriteBook/.auth/storage_state.json")
+        primary_path = Path(".auth/storage_state.json")
 
     if backup_paths is None:
         backup_paths = [

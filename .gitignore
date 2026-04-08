@@ -100,6 +100,8 @@ VideoTopic/
 # State files
 .video_state.json
 .run_state.json
+.video_quota.json
+.video_topic_tracker.json
 *.state.json
 
 # Logs

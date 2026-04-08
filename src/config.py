@@ -88,7 +88,7 @@ class NotificationConfig:
 @dataclass
 class BookFormatConfig:
     """专著格式配置"""
-    recommendation_signature: str = "总包之声创始人 黄细丁"
+    recommendation_signature: str = ""
     min_level1_count: int = 15
     min_level2_count: int = 5
     target_total_words: int = 150000  # 15万字
@@ -213,11 +213,11 @@ class Config:
 
     def _parse_base_config(self):
         """解析基础配置"""
-        self.project_dir = Path(self._get('基础设置', '项目目录', 'e:/Auto-WriteBook'))
-        self.book_plan_dir = Path(self._get('基础设置', '资料目录', 'e:/Auto-WriteBook/BookPlan'))
-        self.output_dir = Path(self._get('基础设置', '输出目录', 'e:/Auto-WriteBook/Downloads'))
-        self.log_dir = Path(self._get('基础设置', '日志目录', 'e:/Auto-WriteBook/logs'))
-        self.template_file = Path(self._get('基础设置', '提示词模板', 'e:/Auto-WriteBook/提示词模板.ini'))
+        self.project_dir = Path(self._get('基础设置', '项目目录', '.'))
+        self.book_plan_dir = Path(self._get('基础设置', '资料目录', 'BookPlan'))
+        self.output_dir = Path(self._get('基础设置', '输出目录', 'Downloads'))
+        self.log_dir = Path(self._get('基础设置', '日志目录', 'logs'))
+        self.template_file = Path(self._get('基础设置', '提示词模板', '提示词模板.ini'))
 
         # 确保目录存在
         self.output_dir.mkdir(parents=True, exist_ok=True)
@@ -226,7 +226,7 @@ class Config:
     def _parse_notebooklm_config(self):
         """解析 NotebookLM 配置"""
         self.notebooklm = NotebookLMConfig(
-            auth_storage_path=Path(self._get('NotebookLM', '认证存储路径', 'e:/Auto-WriteBook/.auth/storage_state.json')),
+            auth_storage_path=Path(self._get('NotebookLM', '认证存储路径', '.auth/storage_state.json')),
             request_timeout=self._getint('NotebookLM', '请求超时', 120),
             retry_count=self._getint('NotebookLM', '重试次数', 3),
             retry_interval=self._getint('NotebookLM', '重试间隔', 5),
@@ -302,7 +302,7 @@ class Config:
     def _parse_book_format_config(self):
         """解析专著格式配置"""
         self.book_format = BookFormatConfig(
-            recommendation_signature=self._get('专著格式', '推荐序落款', '总包之声创始人 黄细丁'),
+            recommendation_signature=self._get('专著格式', '推荐序落款', ''),
             min_level1_count=self._getint('专著格式', '一级目录最小数量', 15),
             min_level2_count=self._getint('专著格式', '二级目录最小数量', 5),
             target_total_words=self._getint('专著格式', '目标总字数', 15) * 10000,
