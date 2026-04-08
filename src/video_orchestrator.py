@@ -379,9 +379,6 @@ class AutoGenVideo:
             # Step 10: 更新主题追踪笔记
             await self._step10_update_topic_tracker_note()
 
-            # Step 11: 清理来源文件（根据条件）
-            await self._step11_cleanup_sources()
-
             # 显示最终统计
             self._show_final_summary()
 
